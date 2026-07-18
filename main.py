@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import logging
 import secrets
-
 from flask import Flask, abort, request, session
 from werkzeug.security import generate_password_hash
+from dotenv import load_dotenv  # Memastikan environment variables dari .env termuat dengan aman
+
+# Load file .env di awal sebelum konfigurasi lain di-import
+load_dotenv()
 
 from Backend.admin.routes import admin_bp
 from Backend.api.routes import api_bp
@@ -95,9 +98,8 @@ def seed_admin_and_profile(app: Flask) -> None:
         )
 
 
+# WSGI entrypoint utama yang akan dibaca oleh Vercel
 app = create_app()
-
-# WSGI entrypoint for Vercel / production hosting.
 application = app
 
 if __name__ == "__main__":
